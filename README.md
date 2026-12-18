@@ -1,6 +1,6 @@
-# STM32-MEMS interital sensor Real-Time Attitude EKF & Telemetry System
+# STM32-MEMS intertial sensor Real-Time Attitude EKF & Telemetry System
 
-![MCU](https://img.shields.io/badge/MCU-STM32F446RE-03234B?style=for-the-badge&logo=stmicroelectronics)
+![MEMS inertial sensor](https://img.shields.io/badge/MCU-STM32F446RE-03234B?style=for-the-badge&logo=stmicroelectronics)
 ![Language](https://img.shields.io/badge/Firmware-C%2B%2B14%20%2F%20C-00599C?style=for-the-badge&logo=cplusplus)
 ![Sensor](https://img.shields.io/badge/IMU-ICM--20948%20(I2C)-1E88E5?style=for-the-badge)
 ![Visualization](https://img.shields.io/badge/Telemetry-MATLAB%20Live%20Plot-ED6C02?style=for-the-badge)
