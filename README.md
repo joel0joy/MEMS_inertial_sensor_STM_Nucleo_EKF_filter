@@ -142,4 +142,3 @@ $$\mathbf{x}_{k\vert{}k} = \mathbf{x}_{k\vert{}k-1} + \mathbf{K}_k \mathbf{y}_k,
 ## Author
 
 **Joel Joy** — M.Sc. Information and Communication, TU Chemnitz  
-*Focus: Embedded C++, Sensor Fusion, ECU Validation & Hardware-in-the-Loop (HiL) Systems*
