@@ -9,34 +9,23 @@
 A real-time embedded sensor fusion system implementing a **2-State Extended Kalman Filter (EKF)** in C++ on an **STM32 Nucleo-F446RE** microcontroller. The firmware interfaces with a **TDK InvenSense ICM-20948** 9-DoF MEMS IMU over `I2C1`, fuses raw gyroscope and accelerometer measurements into drift-free **Roll** and **Pitch** estimates, and streams live telemetry over `USART2` to MATLAB for real-time visualization and validation.
 
 ---
-
 ## Live Demo: Real-Time Roll & Pitch Telemetry
 
 > **Real-time MATLAB line chart** tracking live Roll and Pitch attitude estimates streamed from the STM32 Nucleo-F446RE over UART (`115200` baud, 8N1) during physical tilt testing.
 
-<!-- 
-  HOW TO ADD YOUR VIDEO ON GITHUB:
-  1. Open README.md in the GitHub web editor.
-  2. Drag and drop your .mp4 / .mov recording directly onto the line below.
-  3. GitHub will replace it with a hosted URL that renders as an inline video player.
--->
-<div align="center">
-  <video src="assets/demo_roll_pitch_realtime.mp4" controls="controls" width="85%">
-    Your browser does not support embedded video. Watch the live Roll & Pitch telemetry demo <a href="assets/demo_roll_pitch_realtime.mp4">here</a>.
-  </video>
-  <p><em>Live Roll & Pitch EKF response streamed from STM32F446RE to MATLAB.</em></p>
-</div>
+<!-- ⬇️ DRAG AND DROP YOUR .mp4 / .mov VIDEO DIRECTLY ON THE LINE BELOW IN GITHUB'S WEB EDITOR ⬇️ -->
+
+<!-- ⬆️ REPLACE THIS LINE WITH THE GITHUB VIDEO LINK ⬆️ -->
 
 ---
 
-## Hardware Setup
+## Bench Setup
 
 <div align="center">
 
-| Full Test Bench Setup | ICM-20948 & Nucleo-F446RE Wiring |
-| :---: | :---: |
-| <img src="assets/hardware_bench.jpg" alt="Full STM32 and ICM-20948 Test Bench" width="420"/> | <img src="assets/hardware_wiring_closeup.jpg" alt="I2C Wiring Close-Up" width="420"/> |
-| *Nucleo-F446RE connected to host PC via ST-LINK USB* | *ICM-20948 breakout wired to I2C1 (PB8/PB9)* |
+| Bench Setup |
+| :---: |
+| <img src="visuals/bench_setup_1.jpg" alt="Bench Setup 1" width="420"/> <img src="visuals/bench_setup_2.jpg" alt="Bench Setup 2" width="420"/> |
 
 </div>
 
