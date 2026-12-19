@@ -25,7 +25,7 @@ A real-time embedded sensor fusion system implementing a **2-State Extended Kalm
 
 | Hardware Bench Setup |
 | :---: |
-| <img src="visuals/bench_setup_1.jpg" alt="Bench Setup 1" width="420"/> <img src="visuals/bench_setup_2.jpg" alt="Bench Setup 2" width="420"/> |
+| <img src="visuals/bench_setup_1.jpg" alt="Bench Setup 1" width="420"/>  |
 
 </div>
 
