@@ -1,6 +1,5 @@
 #pragma once
 
-// DATA BOX #2: Returned by ekf.cpp -> received by app.cpp for UART/CAN printing
 struct EulerAngles {
     float roll_deg;
     float pitch_deg;
@@ -21,9 +20,9 @@ public:
     EulerAngles getAngles() const;
 
 private:
-    float roll_;       // Internal EKF state x[0] (radians)
-    float pitch_;      // Internal EKF state x[1] (radians)
-    float P_[2][2];    // Error Covariance matrix (how uncertain the filter currently is)
-    float Q_[2][2];    // Process Noise (how much we distrust the gyro)
-    float R_[2][2];    // Measurement Noise (how much we distrust the accelerometer)
+    float roll_;       
+    float pitch_;      
+    float P_[2][2];    
+    float Q_[2][2];    
+    float R_[2][2];    
 };
