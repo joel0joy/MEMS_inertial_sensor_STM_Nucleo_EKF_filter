@@ -93,9 +93,7 @@ $$\mathbf{P}_{k\vert{}k-1} = \mathbf{F}_k \mathbf{P}_{k-1\vert{}k-1} \mathbf{F}_
 ### 2. Update Step (Accelerometer Gravity Reference)
 Tilt angles are measured directly from the gravity vector $\mathbf{a} = [a_x, a_y, a_z]^T$:
 
-$$z_\phi = \operatorname{atan2}(a_y, a_z), \qquad z_\theta = \operatorname{atan2}\left(-a_x, \sqrt{a_y^2 + a_z^2}\right)$$
-
-With measurement matrix $\mathbf{H} = \mathbf{I}_2$, the innovation $\mathbf{y}_k = \mathbf{z}_k - \mathbf{x}_{k\vert{}k-1}$, innovation covariance $\mathbf{S}_k = \mathbf{P}_{k\vert{}k-1} + \mathbf{R}$, and Kalman gain $\mathbf{K}_k = \mathbf{P}_{k\vert{}k-1}\mathbf{S}_k^{-1}$ update the state and covariance:
+ update the state and covariance:
 
 $$\mathbf{x}_{k\vert{}k} = \mathbf{x}_{k\vert{}k-1} + \mathbf{K}_k \mathbf{y}_k, \qquad \mathbf{P}_{k\vert{}k} = (\mathbf{I} - \mathbf{K}_k)\mathbf{P}_{k\vert{}k-1}$$
 
