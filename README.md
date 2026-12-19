@@ -127,7 +127,7 @@ Static noise characterization was performed on **1,500 stationary samples** (`10
 
 | Sensor Validation Bench Setup |
 | :---: |
-| <img src="visuals/validation_setup_1.jpg" alt="Validation Setup Top View" width="420"/> <img src="visuals/validation_setup_2.jpg" alt="Validation Setup Side View" width="420"/> |
+| <img src="visuals/30deg.jpeg" alt="Validation Setup Top View" width="420"/> <img src="visuals/45deg.jpeg" alt="Validation Setup Side View" width="420"/> |
 
 </div>
 
