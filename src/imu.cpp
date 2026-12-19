@@ -12,29 +12,16 @@ static constexpr uint8_t  REG_ACCEL_XOUT_H = 0x2D;        // Start of 12 contigu
 static constexpr float ACCEL_TO_MS2  = 9.80665f / 16384.0f;
 static constexpr float GYRO_TO_RADS  = (3.14159265f / 180.0f) / 131.0f;
 
-// -------------------------------------------------------------------------
-// CONSTRUCTOR
-// CALLED BY:  app.cpp -> ICM20948 imu(&hi2c1);
-// DATA IN:    i2c_handle receives the memory address of 'hi2c1' (created in main.c)
-// DATA OUT:   Saves that address into private member 'i2c_' so all functions below can use it
-// -------------------------------------------------------------------------
+
 icm20948::icm20948(I2C_HandleTypeDef* i2c_handle) : i2c_(i2c_handle) {}
 
-// -------------------------------------------------------------------------
-// CALLED BY:  imu.cpp -> init() and readAccelGyro()
-// DATA IN:    'bank' (0, 1, 2, or 3) passed by value (a simple copy)
-// DATA OUT:   Writes (bank << 4) to register 0x7F on the chip; returns true if chip acknowledged
-// -------------------------------------------------------------------------
+
 bool icm20948::selectBank(uint8_t bank) {
     uint8_t val = static_cast<uint8_t>(bank << 4); // Datasheet puts bank number in bits [5:4]
     return writeReg(REG_BANK_SEL, val);
 }
 
-// -------------------------------------------------------------------------
-// CALLED BY:  imu.cpp -> selectBank(), init()
-// DATA IN:    'reg' = register address on IMU; 'value' = 1 byte to write there
-// DATA OUT:   Pushes 'value' over I2C wires using saved 'i2c_' (&hi2c1) -> returns true/false
-// -------------------------------------------------------------------------
+
 bool icm20948::writeReg(uint8_t reg, uint8_t value) {
     HAL_StatusTypeDef status = HAL_I2C_Mem_Write(
         i2c_, ICM_ADDR, reg, I2C_MEMADD_SIZE_8BIT, &value, 1, 100
@@ -55,11 +42,7 @@ bool icm20948::readRegs(uint8_t reg, uint8_t* buffer, uint16_t length) {
     return (status == HAL_OK);
 }
 
-// -------------------------------------------------------------------------
-// CALLED BY:  app.cpp -> if (!imu.init()) { ... }
-// DATA IN:    None (uses saved 'i2c_' internally)
-// DATA OUT:   Returns true to app.cpp ONLY if IMU replied 0xEA and woke up cleanly
-// -------------------------------------------------------------------------
+
 bool icm20948::init() {
     if (!selectBank(0)) return false;
 
@@ -75,18 +58,12 @@ bool icm20948::init() {
     return true;
 }
 
-// -------------------------------------------------------------------------
-// CALLED BY:  imu.cpp -> readAll(data)
-// DATA IN:    'data' is a REFERENCE (&) to app.cpp's original 'raw_data' box
-// DATA OUT:   Fills raw_data.accel[0..2] and raw_data.gyro[0..2] directly in RAM
-// -------------------------------------------------------------------------
-bool icm20948::readAccelGyro(ImuData& data) {
-    uint8_t raw[12]; // Temporary local drawer to catch 12 raw bytes from I2C
 
-    // Ask chip for 12 bytes starting at 0x2D; 'raw' passes the address of raw[0]
+bool icm20948::readAccelGyro(ImuData& data) {
+    uint8_t raw[12]; 
+
     if (!readRegs(REG_ACCEL_XOUT_H, raw, 12)) return false;
 
-    // Stitch pairs of 8-bit bytes into signed 16-bit integers, then convert to SI floats
     int16_t ax = static_cast<int16_t>((raw[0]  << 8) | raw[1]);
     int16_t ay = static_cast<int16_t>((raw[2]  << 8) | raw[3]);
     int16_t az = static_cast<int16_t>((raw[4]  << 8) | raw[5]);
@@ -95,7 +72,6 @@ bool icm20948::readAccelGyro(ImuData& data) {
     int16_t gy = static_cast<int16_t>((raw[8]  << 8) | raw[9]);
     int16_t gz = static_cast<int16_t>((raw[10] << 8) | raw[11]);
 
-    // Write converted values straight into app.cpp's raw_data box
     data.accel[0] = ax * ACCEL_TO_MS2;
     data.accel[1] = ay * ACCEL_TO_MS2;
     data.accel[2] = az * ACCEL_TO_MS2;
@@ -107,11 +83,7 @@ bool icm20948::readAccelGyro(ImuData& data) {
     return true;
 }
 
-// -------------------------------------------------------------------------
-// CALLED BY:  app.cpp -> imu.readAll(raw_data);
-// DATA IN:    'data' = reference to app.cpp's 'raw_data' struct
-// DATA OUT:   Hands 'data' down to readAccelGyro(); returns true/false back to app.cpp
-// -------------------------------------------------------------------------
+
 bool ICM20948::readAll(ImuData& data) {
     if (!readAccelGyro(data)) return false;
 
