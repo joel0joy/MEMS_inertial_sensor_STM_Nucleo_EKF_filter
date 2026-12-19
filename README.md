@@ -1,4 +1,4 @@
-# STM32 MEMS Inertial Sensor Real-Time Attitude EKF & Telemetry System
+# STM32 MEMS Inertial Sensor Real-Time  EKF & validation
 
 ![MEMS inertial sensor](https://img.shields.io/badge/MCU-STM32F446RE-03234B?style=for-the-badge&logo=stmicroelectronics)
 ![Language](https://img.shields.io/badge/Firmware-C%2B%2B14%20%2F%20C-00599C?style=for-the-badge&logo=cplusplus)
