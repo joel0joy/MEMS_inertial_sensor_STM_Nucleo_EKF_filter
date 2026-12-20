@@ -146,7 +146,7 @@ Static noise characterization was performed on **1,500 stationary samples** (`10
 - [x] **Core EKF:** Real-time 2-state Roll/Pitch EKF running on Cortex-M4F hardware FPU
 - [x] **Live Visualization:** Real-time MATLAB serial plotting
 - [x] **Sensor Calibration:** Static gyro zero-rate bias removal, empirical $Q$/$R$ noise variance characterization, and tilt validation
-- [ ] **Deterministic Timing:** Replace `HAL_Delay` with a hardware timer interrupt (`TIM2`/`TIM6`) locked to an exact `100.0 Hz` ($\Delta t = 10.00\text{ ms}$)
+- [x] **Deterministic Timing:** Replace `HAL_Delay` with a hardware timer interrupt (`TIM2`/`TIM6`) locked to an exact `100.0 Hz` ($\Delta t = 10.00\text{ ms}$)
 - [ ] **9-DoF Heading:** Integrate internal `AK09916` magnetometer for full Roll, Pitch, and Yaw estimation
 - [ ] **Automotive Telemetry:** Transmit fused attitude frames over `CAN1` (`PA11`/`PA12`)
 
